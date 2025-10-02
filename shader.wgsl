@@ -155,6 +155,5 @@ fn main (@builtin(global_invocation_id) global_id: vec3<u32>) {
     }
 
     let index : u32 = global_id.x + global_id.y * widthHeight.size.x;
-        outputPixels.rgba[index] = grayscale_luma(inputPixels.rgba[index]);
-        // outputPixels.rgba[index] = gaussian_blur_7(global_id);
+        outputPixels.rgba[index] = grayscale_luma(inputPixels.rgba[index]) + gaussian_blur_7(global_id);
 }
